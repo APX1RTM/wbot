@@ -1,0 +1,144 @@
+body {
+    background-color: #141415;
+    padding: 0;
+    border: none;
+    margin: 0;
+    color: white;
+    font-family: "Roboto";
+    font-size: 14px;
+    overflow-x: hidden;
+}
+
+.nav {
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding: 0;
+    border: none;
+    margin: 0;
+    height: 100vh;
+    background-color: #212224;
+    transition-duration: .2s;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #56575a;
+    z-index: 10;
+}
+
+.nav.closed {
+    width: 60px;
+}
+
+.nav.opened {
+    width: 350px;
+}
+
+.nav-list {
+    cursor: pointer;
+}
+
+.page-button {
+    display: flex;
+    flex-direction: row;
+    font-size: 20px;
+    overflow: hidden;
+    margin: 5px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    height: 50px;
+    transition-duration: .1s;
+}
+
+.page-button.active {
+    border: 1px solid #56575a;
+    background-color: #2d2d2e;
+}
+
+.page-button:hover {
+    background-color: #2d2d2e;
+}
+
+.page-button .text-button {
+    align-self: center;
+    margin-left: 20px;
+}
+
+.page-button .icon-navigation-button {
+    width: 36px;
+    height: 36px;
+    margin-left: 7px;
+    align-self: center;
+}
+
+.navigation-door {
+    align-self: flex-end;
+    margin: 5px 5px 30px 5px;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    margin-left: 61px;
+    height: 100%;
+}
+
+.section {
+    margin: 100px 100px 500px 100px;
+    flex: auto;
+    font-size: 28px;
+    align-self: center;
+}
+
+.owner-section, .bot-section {
+    border-radius: 40px;
+    padding: 40px;
+    border: 1px solid #56575a;
+    background-color: #1c1c1d;
+    display: flex;
+    flex-direction: row;
+    margin: 20px;
+    width: 750px;
+}
+
+.data-section {
+    display: flex;
+    flex-direction: column;
+    align-self: center;
+}
+
+.accounts {
+    display: flex;
+    flex-direction: row;
+}
+
+.data-section .account, .bot-section .account {
+    padding: 15px 20px 15px 20px;
+    margin: 10px 0 10px 20px;
+    border: 1px solid #56575a;
+    border-radius: 20px;
+}
+
+.image-large img {
+    max-width: 300px;
+    max-height: 300px;
+    border-radius: 30px;
+}
+
+.footer {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background-color: #1c1c1d;
+    padding: 150px 0;
+    z-index: 1;
+}
+
+.footer * {
+    align-self: center;
+}
+
+#messages-block {
+    margin: 10px;
+    height: calc(100% - 20px);
+    width: calc(100% - 20px);
+}

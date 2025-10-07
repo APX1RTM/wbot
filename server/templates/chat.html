@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>chat byAPX</title>
+        <meta charset="utf-8">
+        <link href="{{ url_for('static', path='/style.css') }}" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <style>
+            body {
+                background-color: #141415;
+                padding: 0;
+                border: none;
+                margin: 0;
+                color: white;
+                font-family: "Roboto";
+                font-size: 14px;
+            }
+        </style>
+        <script>
+            
+            function getRandomFromArray(arr) {
+                const index = Math.floor(Math.random() * arr.length);
+                return arr[index];
+            }
+            // Сделать случайное назначение цвета для зрителей. Перенести в CSS стили
+
+            const colors = [
+                'nickname-color-1',
+                'nickname-color-2',
+                'nickname-color-3',
+                'nickname-color-4',
+                'nickname-color-5',
+                'nickname-color-6',
+                'nickname-color-7',
+                'nickname-color-8',
+                'nickname-color-9',
+                'nickname-color-10'
+            ]
+
+            let users = [];
+            const ws_chat = new WebSocket("ws://127.0.0.1:3080/ws");
+            ws_chat.onopen = function(e) {
+                ws_chat.send('{"Event": "GIVE_MESSAGES"}')
+            }
+            ws_chat.onmessage = function(e) {
+                const data = JSON.parse(event.data)
+                console.log(data);
+                if (data.Event === "MESSAGE") {
+                    const messagesDiv = document.getElementById('messages-block');
+                    const message = document.createElement('div');
+                    const messageNickname = document.createElement('span');
+                    const messageContent = document.createElement('span');
+                    let user = data.Data.UserName;
+                    let content = data.Data.Content;
+                    message.className = 'message-box';
+                    const foundUser = users.find(userFind => userFind.id === data.Data.UserId);
+
+                    if (data.Data.UserId === '') {
+                        messageNickname.className = "nickname";
+                    } else if (foundUser) {
+                        messageNickname.className = "nickname " + foundUser.color;
+                    } else {
+                        const color = getRandomFromArray(colors);
+                        users.push({'id': data.Data.UserId, 'color': color});
+                        messageNickname.className = "nickname " + color;
+                    }
+
+
+                    messageNickname.textContent = user;
+                    console.log(content)
+                    messageContent.innerHTML = ': ' + content;
+                    message.appendChild(messageNickname);
+                    message.appendChild(messageContent);
+                    messagesDiv.prepend(message);
+                    if (user == 'kurdzo') {
+                        
+                    }
+                }
+                else if (data.Event === "EVENT") {
+                    const audio = document.createElement("audio");
+                    audio.src = data.Source;
+
+                    audio.volume = data.Volume;
+                    audio.autoplay = true;
+
+                        audio.play().catch(() => {
+                            console.warn("Автоплей заблокирован браузером. Нажмите на страницу для воспроизведения.");
+                                            
+                            // Включаем звук после первого клика пользователя
+                            const startAudio = () => {
+                                audio.play();
+                                document.removeEventListener("click", startAudio);
+                            };
+                            document.addEventListener("click", startAudio);
+                        });
+
+                    audio.addEventListener("ended", () => {
+                        console.log("Аудио закончилось:");
+                        audio.remove();
+                    });
+
+                    document.body.appendChild(audio);
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="messages-block"></div>
+    </body>
+</html>

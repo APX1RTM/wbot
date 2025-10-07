@@ -1,0 +1,37 @@
+#messages-block {
+    max-height: 100vh;
+    height: 100vh;
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.bot-message {
+    color: greenyellow;
+}
+
+.nickname {
+    font-weight: 600;
+}
+
+.bot-start {
+    color: rgb(255, 166, 181);
+}
+
+.nickname-color-1  { color: #E91E63; }
+.nickname-color-2  { color: #9C27B0; }
+.nickname-color-3  { color: #3F51B5; }
+.nickname-color-4  { color: #03A9F4; }
+.nickname-color-5  { color: #009688; }
+.nickname-color-6  { color: #4CAF50; }
+.nickname-color-7  { color: #FF9800; }
+.nickname-color-8  { color: #FF5722; }
+.nickname-color-9  { color: #795548; }
+.nickname-color-10 { color: #607D8B; }
+
+.message-box {
+    margin-top: 1px;
+}
+
+img.smile {
+    height: 32px;
+}

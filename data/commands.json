@@ -1,0 +1,79 @@
+[
+    {
+        "id": "4",
+        "command": "окак",
+        "message": "хуёкак",
+        "event": "AsIs",
+        "IsSound": false,
+        "answer": false,
+        "mention": false,
+        "timeout": 0,
+        "user": false
+    },
+    {
+        "id": "6",
+        "command": "!iq",
+        "message": "Поздравляю! Твой IQ равен {{ num.rnd(0:150) }}",
+        "event": "InContent",
+        "IsSound": false,
+        "answer": true,
+        "mention": false,
+        "timeout": 0,
+        "user": false
+    },
+    {
+        "id": "7",
+        "command": "посмотри",
+        "message": "Там я нашел только твою мать",
+        "event": "FirstContent",
+        "IsSound": false,
+        "answer": true,
+        "mention": false,
+        "timeout": 10,
+        "user": false
+    },
+    {
+        "id": "8",
+        "command": "!оцени",
+        "message": "Ты симпатичен на {{ num.rnd(0:100) }}%",
+        "event": "AsIs",
+        "IsSound": false,
+        "answer": true,
+        "mention": false,
+        "timeout": 5,
+        "user": false
+    },
+    {
+        "id": "9",
+        "command": "!шар",
+        "message": "{{ sentence.rnd(шар) }}",
+        "event": "FirstContent",
+        "IsSound": false,
+        "answer": true,
+        "mention": false,
+        "timeout": 0,
+        "user": false
+    },
+    {
+        "id": "23",
+        "command": "!член",
+        "message": "Моя линейка показывает {{ num.rnd(1:30) }}см",
+        "event": "FirstContent",
+        "IsSound": false,
+        "answer": true,
+        "mention": false,
+        "timeout": 0,
+        "user": false
+    },
+    {
+        "id": "24",
+        "command": "!дс",
+        "message": "https://discord.gg/h69sPGQPvG",
+        "event": "AsIs",
+        "IsSound": false,
+        "answer": true,
+        "mention": false,
+        "timeout": 0,
+        "user": false
+    }
+]

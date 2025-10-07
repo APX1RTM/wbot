@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link href="{{ url_for('static', path='/dashboard.css') }}" rel="stylesheet">
+        <link href="{{ url_for('static', path='/style.css') }}" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <title>Dashboard wBot</title>
+        <script>
+            let lastPage = 'main-page';
+            function getRandomFromArray(arr) {
+                const index = Math.floor(Math.random() * arr.length);
+                return arr[index];
+            }
+            // Сделать случайное назначение цвета для зрителей. Перенести в CSS стили
+
+            const colors = [
+                'nickname-color-1',
+                'nickname-color-2',
+                'nickname-color-3',
+                'nickname-color-4',
+                'nickname-color-5',
+                'nickname-color-6',
+                'nickname-color-7',
+                'nickname-color-8',
+                'nickname-color-9',
+                'nickname-color-10'
+            ]
+
+            let users = [];
+
+            const ws = new WebSocket("ws://127.0.0.1:3080/ws");
+            ws.onopen = function(e) {
+                ws.send('{"Event": "GIVE_INFO"}');
+                ws.send('{"Event": "GIVE_COMMANDS"}');
+            }
+            ws.onmessage = function(e) {
+                const data = JSON.parse(event.data)
+                if (data.Event === "INFO") {
+                    console.log(data);
+                    console.log(data.Data.AuthorAvatar == '');
+                    console.log(data.Data.BotAvatar == '');
+                    if (data.Data.AuthorAvatar != ''){
+                        document.getElementsByClassName('image-large')[0].innerHTML = '<img src="'+data.Data.AuthorAvatar+'">';
+                    };
+                    document.getElementsByClassName('name')[0].innerHTML = '<span>'+data.Data.AuthorName+'</span>';
+                    if (data.Data.AuthorLive) {
+                        document.getElementsByClassName('status-channel')[0].innerHTML = '<span>Статус: В эфире</span>';
+                    } else {
+                        document.getElementsByClassName('status-channel')[0].innerHTML = '<span>Статус: Неактивен</span>';
+                    }
+                    document.getElementsByClassName('followers-channel')[0].innerHTML = '<span>Количество фолловеров: '+data.Data.AuthorFollowers+'</span>';
+
+                    if (data.Data.BotAvatar != ''){
+                        document.getElementsByClassName('image-large')[1].innerHTML = '<img src="'+data.Data.BotAvatar+'">';
+                    };
+                    document.getElementsByClassName('name')[1].innerHTML = '<span>'+data.Data.BotName+'</span>';
+                } else if (data.Event === "COMMAND") {
+                    console.log(data);
+                    const commandsDiv = document.getElementById('command-list');
+                    const command = document.createElement('div');
+                    command.className = data.Data.id;
+                    const commandCommand = document.createElement('div');
+                    commandCommand.className = 'command-of-command';
+                    const commandAsk = document.createElement('div');
+                    commandAsk.className = 'ask-of-command';
+                    const commandType = document.createElement('div');
+                    commandType.className = 'type-of-command';
+                    const commandSwitch = document.createElement('div');
+                    commandSwitch.className = 'switch-of-command';
+                } else if (data.Event === "MESSAGE") {
+                    const messagesDiv = document.getElementById('messages-block');
+                    const message = document.createElement('div');
+                    const messageNickname = document.createElement('span');
+                    const messageContent = document.createElement('span');
+                    let user = data.Data.UserName;
+                    let content = data.Data.Content;
+                    message.className = 'message-box';
+                    const foundUser = users.find(userFind => userFind.id === data.Data.UserId);
+
+                    if (data.Data.UserId === '') {
+                        messageNickname.className = "nickname";
+                    } else if (foundUser) {
+                        messageNickname.className = "nickname " + foundUser.color;
+                    } else {
+                        const color = getRandomFromArray(colors);
+                        users.push({'id': data.Data.UserId, 'color': color});
+                        messageNickname.className = "nickname " + color;
+                    }
+
+
+                    messageNickname.textContent = user;
+                    console.log(content)
+                    messageContent.innerHTML = ': ' + content;
+                    message.appendChild(messageNickname);
+                    message.appendChild(messageContent);
+                    messagesDiv.prepend(message);
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div class="nav closed" id="navigation-panel">
+            <div class="nav-list navigation-door" onclick="openNavigationPanel('navigation-panel')">кнопка</div>
+            <div class="main-page nav-list page-button active" onclick=""><img src="{{ url_for('static', path='/home.svg') }}" class="icon-navigation-button"><span class="text-button">Главная</span></div>
+            <div class="commands-page nav-list page-button"><img src="{{ url_for('static', path='/commands.svg') }}" class="icon-navigation-button"><span class="text-button">Команды</span></div>
+            <div class="chat-page nav-list page-button"><img src="{{ url_for('static', path='/chat.svg') }}" class="icon-navigation-button"><span class="text-button">Чат</span></div>
+        </div>
+        <div class="main">
+            <div class="section">
+                <!-- Main page -->
+                <div class="accounts">
+                    <div class="owner-section">
+                       <div class="image-large"><img src="{{ url_for('static', path='/emptyUser.svg') }}"></div>
+                       <div class="data-section">
+                           <span class="account name"></span>
+                           <span class="account status-channel"></span>
+                           <span class="account followers-channel"></span>
+                       </div>
+                    </div>
+                    <div class="bot-section">
+                       <div class="image-large"><img src="{{ url_for('static', path='/emptyUser.svg') }}"></div>
+                       <div class="data-section">
+                           <span class="account name"></span>
+                           <span class="account status-channel"></span>
+                       </div>
+                    </div>
+                </div>
+                <div class="data-section">
+                   <div class="image-large"></div>
+                   <div class="data-section">
+                   </div>
+                </div>
+            </div>
+            <div class="footer">
+                <p class="copyright-text" align="center">
+                    Данный продукт не является официальным приложением сервиса https://w.tv<br/>
+                    Разработан пользователем APX_RTM (<a href="https://w.tv/apx_rtm">https://w.tv/apx_rtm</a>) при поддержке Kurdzo (<a href="https://w.tv/kurdzo">https://w.tv/kurdzo</a>)
+                </p>
+            </div>
+        </div>
+        <script>
+            function openNavigationPanel(id) {
+                let panel = document.getElementById(id);
+                panel.classList.toggle('opened');
+                panel.classList.toggle('closed');
+            };
+
+        const buttons = document.querySelectorAll('.page-button');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                if (btn.classList[0] == 'main-page' && lastPage != 'main-page') {
+                    lastPage = 'main-page';
+                    loadContent('mainpage');
+                    ws.send('{"Event": "GIVE_INFO"}');
+                } else if (btn.classList[0] == 'commands-page' && lastPage != 'commands-page') {
+                    lastPage = 'commands-page';
+                    loadContent('commandspage');
+                    ws.send('{"Event": "GIVE_COMMANDS"}');
+                } else if (btn.classList[0] == 'chat-page' && lastPage != 'chat-page') {
+                    lastPage = 'chat-page';
+                    loadContent('chatpage');
+                    ws.send('{"Event": "GIVE_MESSAGES"}');
+                };
+            });
+        });
+
+        async function loadContent(page) {
+            const response = await fetch('http://127.0.0.1:3080/dashboard/'+page);
+            document.getElementsByClassName('main')[0].innerHTML = await response.text();
+        }
+        </script>
+    </body>
+</html>

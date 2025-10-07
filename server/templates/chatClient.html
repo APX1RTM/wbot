@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>chat byAPX</title>
+        <meta charset="utf-8">
+        <link href="{{ url_for('static', path='/style.css') }}" rel="stylesheet">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <script>
+            
+            function getRandomFromArray(arr) {
+                const index = Math.floor(Math.random() * arr.length);
+                return arr[index];
+            }
+            // Сделать случайное назначение цвета для зрителей. Перенести в CSS стили
+            
+            const colors = [
+                'nickname-color-1',
+                'nickname-color-2',
+                'nickname-color-3',
+                'nickname-color-4',
+                'nickname-color-5',
+                'nickname-color-6',
+                'nickname-color-7',
+                'nickname-color-8',
+                'nickname-color-9',
+                'nickname-color-10'
+            ]
+
+            let users = [];
+            const ws = new WebSocket("ws://127.0.0.1:3080/ws");
+            ws.onopen = function(e) {
+                ws.send('{"Event": "GIVE_MESSAGES"}')
+            }
+            ws.onmessage = function(e) {
+                const data = JSON.parse(event.data)
+                if (data.Event === "MESSAGE") {
+                    const messagesDiv = document.getElementById('messages-block');
+                    const message = document.createElement('div');
+                    const messageNickname = document.createElement('span');
+                    const messageContent = document.createElement('span');
+                    let user = data.UserName;
+                    let content = data.Content;
+                    message.className = 'message-box';
+                    if (content === 'Bot started!') {
+                        message.className += ' bot-start';
+                    }
+                    const foundUser = users.find(userFind => userFind.id === data.UserId);
+
+                    if (data.UserId === '') {
+                        messageNickname.className = "nickname";
+                    } else if (foundUser) {
+                        messageNickname.className = "nickname " + foundUser.color;
+                    } else {
+                        const color = getRandomFromArray(colors);
+                        users.push({'id': data.UserId, 'color': color});
+                        messageNickname.className = "nickname " + color;
+                    }
+
+
+                    messageNickname.textContent = user;
+                    messageContent.textContent = ': ' + content;
+                    message.appendChild(messageNickname);
+                    message.appendChild(messageContent);
+                    messagesDiv.prepend(message);
+                }
+            }
+        </script>
+    </head>
+    <body>
+        <div id="messages-block"></div>
+    </body>
+</html>
